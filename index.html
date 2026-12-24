@@ -8,6 +8,15 @@
   <meta property="og:title" content="Gabriel Vainer, software engineer in Toronto" />
   <meta property="og:description" content="Network switches, radiation therapy devices and loyalty apps." />
   <meta name="theme-color" content="#000000" />
+  <script>
+    // Every reload starts at the top, even if the address ends in #history.
+    history.scrollRestoration = 'manual';
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      // Some phone browsers restore the position anyway, once the page has loaded.
+      addEventListener('pageshow', () => scrollTo({ top: 0, behavior: 'instant' }), { once: true });
+    }
+  </script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script type="module" crossorigin src="/assets/index-zAEN3YLq.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-BIWZJBzM.css">
