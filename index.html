@@ -27,6 +27,11 @@
       try {
         if (!sessionStorage.getItem('met') && !location.hash) root.classList.add('first');
         sessionStorage.setItem('met', '1');
+        // Refreshed further down, where a phone may well stay, there is no bar and no opening: they belong to the first page.
+        if (performance.getEntriesByType('navigation')[0]?.type === 'reload' && sessionStorage.getItem('down')) {
+          root.classList.remove('first');
+          root.classList.add('quiet');
+        }
       } catch { /* Without storage it is a visit like any other. */ }
       // Fills the bar's 20 cells up to what has loaded, as main.ts tells it, and creeps a little past that while it waits for more.
       let [cells, ticks] = [0, 0];
@@ -44,8 +49,8 @@
   </script>
   <link rel="icon" href="/icon.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <script type="module" crossorigin src="/assets/index-CliEmBAE.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-FsVyNw-d.css">
+  <script type="module" crossorigin src="/assets/index-BvDjOFTO.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DuxqpEvB.css">
 </head>
 <body>
   <a class="skip" href="#history">Skip to work history</a>
